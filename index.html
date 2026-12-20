@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c262d">
+<meta name="description" content="An original, turn-based coastal strategy game. Deliver the harbor's cargo before the tide turns.">
+<title>Harbor Dispatch — Samer Tallauze</title>
+<style>
+:root{color-scheme:dark;--bg:#091e25;--panel:#112d34;--line:#31515a;--text:#f5f2de;--muted:#a6b9b6;--sea:#194750;--aqua:#9de3d3;--gold:#ffce7d;--land:#647d5d;--shadow:#06171d;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#1b4145 0%,transparent 54%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,sans-serif;min-height:100vh}button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}a{color:var(--aqua);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1100px;margin:auto;padding:28px 28px 18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:35px}.brand{display:flex;align-items:center;gap:12px}.mark{background:var(--aqua);color:var(--bg);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:25px;font-weight:900}.brand b{letter-spacing:.14em;font-size:11px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.btn{border:1px solid var(--line);background:#183941;color:var(--text);padding:11px 15px;border-radius:10px;font-weight:650;font-size:13px;transition:background .18s,transform .18s}.btn:hover{background:#244b51}.btn:active{transform:translateY(1px)}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.primary{background:var(--aqua);color:#10383a;border:0}.btn.primary:hover{background:#c1f4e6}.hero{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:27px}.kicker{text-transform:uppercase;letter-spacing:.19em;color:var(--gold);font-size:11px;font-weight:750;margin:0 0 10px}.hero h1{font-family:Georgia,serif;font-size:clamp(42px,6vw,76px);font-weight:400;letter-spacing:-.065em;line-height:.95;margin:0 0 12px}.hero p{color:var(--muted);margin:0;line-height:1.5;max-width:520px}.chapter{white-space:nowrap;text-align:right;font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}.chapter strong{display:block;font-size:20px;color:var(--text);letter-spacing:0;text-transform:none;margin-top:6px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start}.map-panel,.side-panel{background:rgba(17,45,52,.88);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 18px 55px #0003}.map-panel{padding:20px}.map-top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px}.map-top h2,.side-panel h2{font-size:14px;letter-spacing:.07em;text-transform:uppercase;margin:0}.map-top .coords{font-family:ui-monospace,monospace;color:var(--muted);font-size:12px}.plot{display:grid;grid-template-columns:22px minmax(0,1fr);grid-template-rows:20px auto;gap:4px}.axis-x{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;align-items:center}.axis-y{display:grid;grid-template-rows:repeat(7,1fr);align-items:center;text-align:center}.axis-x,.axis-y{color:#8bacaa;font:11px ui-monospace,monospace}.board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:4px;background:#0b303b;border:1px solid #4a7380;border-radius:11px;aspect-ratio:1;overflow:hidden;position:relative;isolation:isolate;touch-action:manipulation}.cell{display:flex;align-items:center;justify-content:center;position:relative;min-width:0;min-height:0;border:1px solid #24515a;background:radial-gradient(ellipse at 20% 20%,#2a5960 0%,#1b4a54 75%);color:var(--text);border-radius:5px;padding:0;overflow:hidden;isolation:isolate;transition:background .15s,border-color .15s}.cell::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(172deg,transparent 0 10px,#a7dfd50b 10px 12px,transparent 12px 23px);pointer-events:none;z-index:-1}.cell.reef{background:linear-gradient(135deg,#748568 0%,#4a665c 70%);border:1px solid #8d9b79;box-shadow:inset 0 0 0 3px #526d60}.cell.reef::before{inset:12%;border-radius:50%;background:repeating-radial-gradient(ellipse at center,#c3cd9b22 0 2px,transparent 3px 7px);transform:rotate(25deg)}.cell.reef .tile-icon{opacity:.75;color:#d9e4c5}.cell.harbor{background:#34636a;border-color:#a1d8ca}.cell.target{border-color:#e0b66b;background:#38646a}.cell.current{color:#a8e7ea}.cell.visited:not(.reef){background-color:#2b6265;box-shadow:inset 0 0 0 1px #a2e2d021}.cell.visited:not(.reef)::after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#a2e2d0;bottom:8%;left:8%;opacity:.55}.cell.available{border:1px dashed #82cabc;box-shadow:inset 0 0 0 1px #64b9ad;background:#2f6970}.cell.available:hover{background:#77b3a8;color:#102e35}.cell.aboard{background:#24626a;border:2px solid #f7d395;box-shadow:inset 0 0 0 2px #f7d39526}.tile-icon{font-size:clamp(16px,3.4vw,36px);line-height:1;z-index:1}.cell.current .tile-icon{font-size:clamp(16px,2.8vw,30px)}.cell .tag{font-size:clamp(8px,1.1vw,11px);font-family:ui-monospace,monospace;color:#fff;font-weight:750;position:absolute;bottom:5%;right:7%;z-index:2}.boat{width:50%;height:64%;max-width:44px;max-height:57px;background:var(--gold);clip-path:polygon(50% 0,90% 28%,83% 86%,50% 100%,17% 86%,10% 28%);filter:drop-shadow(0 0 5px #ffc);position:relative;z-index:3;display:grid;place-items:center;transform:rotate(var(--heading,0deg));transition:transform .2s}.boat:after{content:"";width:48%;height:41%;border-radius:6px 6px 2px 2px;margin-top:15%;background:#153d43;border:2px solid #f3e9c2}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin:15px 0 0 25px}.legend b{font-size:16px;color:var(--gold);margin-right:4px}.legend .reefs{color:#a7c08f}.legend .currents{color:#a8e7ea}.side-panel{padding:20px;display:flex;flex-direction:column;gap:19px}.metric{display:flex;justify-content:space-between;align-items:end}.metric .big{font-family:Georgia,serif;font-size:49px;line-height:.95;color:var(--gold);letter-spacing:-.06em}.metric small{color:var(--muted);font-size:12px}.tide{height:7px;background:#09252d;border-radius:99px;overflow:hidden;margin-top:9px}.tide div{height:100%;border-radius:99px;background:linear-gradient(90deg,#67b6b0,#f9ce82);transition:width .23s}.divider{border-top:1px solid var(--line);padding-top:17px}.jobs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}.job{display:flex;align-items:center;gap:11px;padding:11px;background:#0d262d;border:1px solid #2b4b54;border-radius:10px}.job .glyph{font-size:23px;text-align:center;width:33px}.job strong{font-size:13px;display:block}.job small{font-size:11px;color:var(--muted)}.job .state{margin-left:auto;font-size:15px;color:var(--aqua)}.job.done{border-color:#57958a}.status{padding:13px;border-radius:10px;background:#1b3d43;border:1px solid #42666d;line-height:1.5;font-size:13px;min-height:68px;color:#dbeddf}.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.controls .wide{grid-column:span 2}.help{font-size:12px;color:var(--muted);line-height:1.6;margin:0}.help kbd{background:#0b252b;padding:2px 6px;border-radius:4px;border:1px solid #416169;color:#e2efe6;font:11px monospace}.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 0 8px;color:#9cb0ab;font-size:11px}.dialog{border:1px solid #52787b;background:#112f35;color:var(--text);border-radius:18px;padding:30px;width:min(92vw,420px);box-shadow:0 20px 100px #000a}.dialog::backdrop{background:#081c22cc}.dialog h2{font:34px Georgia,serif;margin:0 0 12px;letter-spacing:-.04em}.dialog p{line-height:1.6;color:var(--muted)}.dialog .btn{width:100%;margin-top:10px}.levelbar{display:flex;gap:6px}.levelbar span{height:5px;width:28px;border-radius:9px;background:#365960}.levelbar span.on{background:var(--gold)}.pill{margin-left:6px;color:var(--aqua);font-size:12px}.sr-only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}
+@media(max-width:760px){.wrap{padding:19px 14px}.top{margin-bottom:27px}.hero{align-items:start;gap:12px}.hero h1{font-size:clamp(40px,9.7vw,60px)}.hero p{font-size:13px}.chapter{font-size:10px}.chapter strong{font-size:14px}.layout{grid-template-columns:1fr;gap:13px}.map-panel{padding:12px}.side-panel{padding:17px}.legend{margin-left:0;gap:8px 12px}.map-top{margin-bottom:9px}.plot{grid-template-columns:17px 1fr;grid-template-rows:14px auto}.side-panel .controls{grid-template-columns:1fr 1fr}.tile-icon{font-size:clamp(18px,5vw,36px)}.cell.current .tile-icon{font-size:clamp(17px,5vw,32px)}.footer{padding-top:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="mark" aria-hidden="true">≈</div><div><b>SAMER TALLAUZE</b><small>Independent game project</small></div></div><button class="btn" id="sound" aria-pressed="false" type="button">Sound off</button></header>
+<section class="hero"><div><p class="kicker">A nautical route puzzle</p><h1>Harbor Dispatch<span style="color:var(--gold)">.</span></h1><p>Chart a course through the archipelago. Collect supplies, complete deliveries, and beat the changing tide.</p></div><div class="chapter">Voyage <span id="chapter">01 / 03</span><strong id="level-name">Morning Shoals</strong></div></section>
+<main class="layout">
+<section class="map-panel" aria-labelledby="map-title"><div class="map-top"><h2 id="map-title">Navigation chart</h2><div class="coords" id="coords">A4 · North up</div></div>
+<div class="plot"><div></div><div class="axis-x" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span></div><div class="axis-y" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div><div class="board" id="board" aria-label="Seven by seven navigation chart"></div></div>
+<div class="legend"><span><b>◆</b> Supplies</span><span><b>⚑</b> Destination</span><span><b class="reefs">▲</b> Reef</span><span><b class="currents">→</b> Current</span><span><b style="color:var(--aqua)">□</b> Available move</span></div></section>
+<aside class="side-panel"><div><div class="metric"><div><h2>Turn budget</h2><div class="big" id="fuel">24</div></div><small id="fuel-caption">moves remaining</small></div><div class="tide" role="meter" aria-label="Remaining moves" aria-valuemin="0" aria-valuemax="24" aria-valuenow="24"><div id="tide"></div></div></div>
+<div class="divider"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Cargo manifest</h2><span class="pill" id="progress">0 / 2</span></div><ul class="jobs" id="jobs"></ul></div>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="controls"><button type="button" id="undo" class="btn">↶ Undo move</button><button type="button" id="restart" class="btn">Restart voyage</button><button type="button" id="next" class="btn primary wide" hidden>Next voyage</button></div>
+<p class="help">Move with <kbd>↑</kbd> <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd>, WASD, or tap a highlighted square. Supplies are picked up automatically. Follow matching flags. Currents slide your boat one extra square if clear.</p>
+<div class="divider"><div class="metric"><small>Voyage progress</small><div class="levelbar" id="levelbar"></div></div><p class="help" style="margin-top:10px">Best total: <strong id="best">—</strong></p></div>
+</aside>
+</main>
+<footer class="footer"><span>Harbor Dispatch · A project by Samer Tallauze · 2026</span><a href="https://github.com/samertall/brinebell-bay" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></footer>
+</div>
+<dialog id="result" class="dialog"><p class="kicker" id="result-kicker">Voyage complete</p><h2 id="result-title">Safe harbor.</h2><p id="result-text"></p><button type="button" class="btn primary" id="result-action">Continue</button><button type="button" class="btn" id="result-close">View chart</button></dialog>
+<script>
+'use strict';
+const SIZE=7;
+const DIRS=[[0,-1],[1,0],[0,1],[-1,0]];
+const P=(x,y)=>y*SIZE+x;
+const coord=p=>String.fromCharCode(65+p%SIZE)+(Math.floor(p/SIZE)+1);
+const levels=[
+ {name:'Morning Shoals',budget:24,start:P(0,3),reefs:[P(2,1),P(3,1),P(2,2),P(4,4),P(4,5),P(5,5)],currents:{},jobs:[
+ {name:'Mail',icon:'✉',mark:'M',from:P(1,0),to:P(6,2)}, {name:'Medicine',icon:'✚',mark:'H',from:P(0,5),to:P(5,6)}]},
+ {name:'The Crosswind',budget:32,start:P(0,0),reefs:[P(2,0),P(2,1),P(2,2),P(4,2),P(4,3),P(4,4),P(1,5),P(2,5)],currents:{[P(3,0)]:1,[P(3,2)]:2,[P(5,4)]:2,[P(3,6)]:3},jobs:[
+ {name:'Lantern oil',icon:'◈',mark:'L',from:P(1,2),to:P(6,0)}, {name:'Fresh water',icon:'≋',mark:'W',from:P(0,4),to:P(6,6)}, {name:'Chart kit',icon:'✎',mark:'C',from:P(3,3),to:P(0,6)}]},
+ {name:'Last Light',budget:30,start:P(3,6),reefs:[P(1,1),P(2,1),P(3,1),P(5,1),P(5,2),P(1,3),P(2,3),P(4,4),P(5,4),P(1,5)],currents:{[P(0,2)]:0,[P(4,0)]:1,[P(6,3)]:2,[P(3,4)]:0,[P(2,6)]:3},jobs:[
+ {name:'Beacon glass',icon:'◇',mark:'B',from:P(0,6),to:P(4,1)}, {name:'Coffee',icon:'☕',mark:'F',from:P(3,0),to:P(6,5)}, {name:'Spare rope',icon:'∞',mark:'R',from:P(4,3),to:P(0,0)}]}
+];
+function fresh(level){return {pos:level.start,moves:0,cargo:level.jobs.map(()=>0),heading:0,trail:[level.start],message:'Departure cleared. Sail to a supply diamond to begin.'}}
+function neighbor(pos,dir){const [dx,dy]=DIRS[dir];const x=pos%SIZE+dx,y=Math.floor(pos/SIZE)+dy;return x<0||y<0||x>=SIZE||y>=SIZE?-1:P(x,y)}
+function clear(l,p){return p>=0&&!l.reefs.includes(p)}
+function complete(s){return s.cargo.every(v=>v===2)}
+function advance(l,s,dir){
+ if(complete(s)||s.moves>=l.budget||!Number.isInteger(dir)||dir<0||dir>3)return null;
+ const first=neighbor(s.pos,dir);if(!clear(l,first))return null;
+ let pos=first,heading=dir;const trail=[...s.trail,first],cargo=[...s.cargo],messages=[];
+ function service(at){l.jobs.forEach((j,i)=>{if(at===j.from&&cargo[i]===0){cargo[i]=1;messages.push(j.name+' aboard.');}if(at===j.to&&cargo[i]===1){cargo[i]=2;messages.push(j.name+' delivered!');}})}
+ service(first);
+ if(Object.hasOwn(l.currents,first)){const d=l.currents[first],next=neighbor(first,d);if(clear(l,next)){pos=next;heading=d;trail.push(pos);messages.push('Current carried you to '+coord(pos)+'.');service(pos)}else messages.push('Current blocked by a reef or chart edge.');}
+ return {pos,moves:s.moves+1,cargo,heading,trail,message:messages.join(' ')||'Course set for '+coord(pos)+'.'}
+}
+// Browser UI
+const $=id=>document.getElementById(id);
+let current=0,state=fresh(levels[0]),history=[],scores=[],sound=false,audioContext=null,dialogMode='';
+const arrows=['↑','→','↓','←'];
+let best=null;try{const stored=Number(localStorage.getItem('harbor-dispatch-best'));if(stored>0)best=stored}catch{}
+function tone(kind){if(!sound)return;try{audioContext??=new (window.AudioContext||window.webkitAudioContext)();audioContext.resume();const oscillator=audioContext.createOscillator(),gain=audioContext.createGain();oscillator.type='sine';oscillator.frequency.value=kind==='good'?660:300;gain.gain.setValueAtTime(.055,audioContext.currentTime);gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.16);oscillator.connect(gain);gain.connect(audioContext.destination);oscillator.start();oscillator.stop(audioContext.currentTime+.17)}catch{}}
+function directionTo(p){return DIRS.findIndex((_,d)=>neighbor(state.pos,d)===p)}
+function render(){
+ const l=levels[current],done=complete(state),failed=!done&&state.moves>=l.budget,remain=l.budget-state.moves;
+ $('chapter').textContent=String(current+1).padStart(2,'0')+' / 03';$('level-name').textContent=l.name;$('coords').textContent=coord(state.pos)+' · North up';$('fuel').textContent=remain;$('tide').style.width=(remain/l.budget*100)+'%';const meter=$('tide').parentElement;meter.setAttribute('aria-valuemax',l.budget);meter.setAttribute('aria-valuenow',remain);
+ $('progress').textContent=state.cargo.filter(v=>v===2).length+' / '+l.jobs.length;$('best').textContent=best===null?'—':best+' moves';$('levelbar').innerHTML=levels.map((_,i)=>'<span class="'+(i<=current?'on':'')+'"></span>').join('');
+ $('jobs').innerHTML=l.jobs.map((j,i)=>'<li class="job '+(state.cargo[i]===2?'done':'')+'"><span class="glyph" aria-hidden="true">'+j.icon+'</span><div><strong>'+j.name+'</strong><small>'+coord(j.from)+' → '+coord(j.to)+' · '+['Collect','On board','Delivered'][state.cargo[i]]+'</small></div><span class="state" aria-label="'+['Collect', 'On board', 'Delivered'][state.cargo[i]]+'">'+['○','◒','✓'][state.cargo[i]]+'</span></li>').join('');
+ $('status').textContent=done?'All cargo delivered. Voyage complete!':failed?'The tide has turned. Undo a move or restart to try again.':state.message;
+ $('undo').disabled=history.length===0;$('next').hidden=!done;$('next').style.display=done?'block':'none';$('next').textContent=current===levels.length-1?'Begin a new expedition':'Next voyage →';
+ const oldFocus=document.activeElement?.dataset?.cell;
+ const fragment=document.createDocumentFragment();
+ for(let p=0;p<SIZE*SIZE;p++){
+   const b=document.createElement('button');b.type='button';b.className='cell';b.dataset.cell=p;let desc=coord(p),symbol='',tag='';
+   const origin=l.jobs.findIndex(j=>j.from===p),dest=l.jobs.findIndex(j=>j.to===p);
+   if(l.reefs.includes(p)){b.classList.add('reef');symbol='▲';desc+=' reef'}
+   else if(origin>=0){b.classList.add('harbor');symbol=state.cargo[origin]===0?'◆':'·';tag=l.jobs[origin].mark;desc+=' '+l.jobs[origin].name+' supply'}
+   else if(dest>=0){b.classList.add('target');symbol=state.cargo[dest]===2?'✓':'⚑';tag=l.jobs[dest].mark;desc+=' '+l.jobs[dest].name+' destination'}
+   else if(Object.hasOwn(l.currents,p)){b.classList.add('current');symbol=arrows[l.currents[p]];desc+=' current '+symbol}
+   else desc+=' water';
+   if(state.trail.includes(p))b.classList.add('visited');
+   const dir=directionTo(p),available=!done&&!failed&&dir>=0&&clear(l,p);
+   if(available){b.classList.add('available');desc+='; available move';b.addEventListener('click',()=>move(dir))}
+   b.setAttribute('aria-disabled',String(!available));b.tabIndex=available?0:-1;
+   if(p===state.pos){b.classList.add('aboard');desc+='; your boat';const boat=document.createElement('span');boat.className='boat';boat.style.setProperty('--heading',(state.heading*90)+'deg');boat.setAttribute('aria-hidden','true');b.append(boat)}
+   else if(symbol){const icon=document.createElement('span');icon.className='tile-icon';icon.textContent=symbol;icon.setAttribute('aria-hidden','true');b.append(icon)}
+   if(tag){const t=document.createElement('span');t.className='tag';t.textContent=tag;t.setAttribute('aria-hidden','true');b.append(t)}
+   b.setAttribute('aria-label',desc);b.title=desc;fragment.append(b)
+ }
+ $('board').replaceChildren(fragment);
+ if(oldFocus!==undefined){const focus=$('board').querySelector('[data-cell="'+oldFocus+'"][tabindex="0"]')||$('board').querySelector('[tabindex="0"]');focus?.focus({preventScroll:true})}
+}
+function showResult(mode){
+ dialogMode=mode;const l=levels[current],done=mode==='win';$('result-kicker').textContent=done?'Cargo secured':'Tide warning';$('result-title').textContent=done?(current===2?'Expedition complete.':'Safe harbor.'):'Out of tide.';
+ $('result-text').textContent=done?(current===2?'All three voyages complete! Total: '+([...scores,state.moves].reduce((a,b)=>a+b,0))+' moves.':l.name+' cleared in '+state.moves+' moves. Your next chart is ready.'):'You ran out of moves before delivering every cargo. The chart is still yours to explore.';
+ $('result-action').textContent=done?(current===2?'New expedition':'Next voyage'):'Restart voyage';if(!$('result').open)$('result').showModal();
+}
+function move(dir){
+ if($('result').open)return;const l=levels[current],next=advance(l,state,dir);if(!next)return;
+ history.push(state);const delivered=next.cargo.filter(v=>v===2).length>state.cargo.filter(v=>v===2).length;state=next;tone(delivered?'good':'move');render();
+ if(complete(state)){if(current===2){const total=[...scores,state.moves].reduce((a,b)=>a+b,0);if(best===null||total<best){best=total;try{localStorage.setItem('harbor-dispatch-best',String(best))}catch{}render()}}showResult('win')}
+ else if(state.moves===l.budget)showResult('fail')
+}
+function reset(){state=fresh(levels[current]);history=[];render()}
+function next(){if(!complete(state))return;if(current<2){scores.push(state.moves);current++}else{scores=[];current=0}reset()}
+$('undo').onclick=()=>{if(history.length){state=history.pop();render()}};
+$('restart').onclick=reset;$('next').onclick=next;
+$('result-action').onclick=()=>{$('result').close();if(dialogMode==='win')next();else reset()};$('result-close').onclick=()=>$('result').close();
+$('sound').onclick=()=>{sound=!sound;$('sound').setAttribute('aria-pressed',String(sound));$('sound').textContent=sound?'Sound on':'Sound off';tone('good')};
+window.addEventListener('keydown',e=>{if($('result').open||e.altKey||e.metaKey||e.ctrlKey)return;const key=e.key.toLowerCase(),dir=({arrowup:0,w:0,arrowright:1,d:1,arrowdown:2,s:2,arrowleft:3,a:3})[key];if(dir!==undefined){e.preventDefault();move(dir)}});
+render();
+</script>
+</body>
+</html>
